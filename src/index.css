@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 42 100% 98%;
+    --foreground: 20 15% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 20 15% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 15% 20%;
+
+    --primary: 36 100% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 174 63% 47%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 40 30% 94%;
+    --muted-foreground: 20 10% 45%;
+
+    --accent: 174 63% 47%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 36 30% 88%;
+    --input: 36 30% 88%;
+    --ring: 36 100% 55%;
+
+    --radius: 1rem;
+
+    --whatsapp: 142 70% 45%;
+    --whatsapp-foreground: 0 0% 100%;
+
+    --cream: 42 100% 98%;
+    --warm-gray: 30 10% 55%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 20 15% 10%;
+    --foreground: 42 30% 95%;
+    --card: 20 15% 13%;
+    --card-foreground: 42 30% 95%;
+    --popover: 20 15% 13%;
+    --popover-foreground: 42 30% 95%;
+    --primary: 36 100% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 174 63% 47%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 20 15% 18%;
+    --muted-foreground: 42 20% 65%;
+    --accent: 174 63% 47%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 20 15% 22%;
+    --input: 20 15% 22%;
+    --ring: 36 100% 55%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Nunito', sans-serif;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply px-4 py-16 md:px-8 lg:px-16 lg:py-24;
+  }
+
+  .blob-shape {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+
+  .blob-shape-2 {
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  }
+
+  .paw-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23FF9F1C' fill-opacity='0.04'%3E%3Cpath d='M30 35c-2.5 0-4.5 2.5-4.5 5.5s2 5.5 4.5 5.5 4.5-2.5 4.5-5.5-2-5.5-4.5-5.5zm-8-8c-1.5 0-3 1.5-3 3.5s1.5 3.5 3 3.5 3-1.5 3-3.5-1.5-3.5-3-3.5zm16 0c-1.5 0-3 1.5-3 3.5s1.5 3.5 3 3.5 3-1.5 3-3.5-1.5-3.5-3-3.5zm-12-6c-1.5 0-3 1.5-3 3.5s1.5 3.5 3 3.5 3-1.5 3-3.5-1.5-3.5-3-3.5zm8 0c-1.5 0-3 1.5-3 3.5s1.5 3.5 3 3.5 3-1.5 3-3.5-1.5-3.5-3-3.5z'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .wave-top {
+    position: relative;
+  }
+
+  .wave-top::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    left: 0;
+    right: 0;
+    height: 40px;
+    background: inherit;
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+}
+
+@layer utilities {
+  .text-gradient-primary {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(36 100% 55%), hsl(25 100% 60%));
+  }
+
+  .shadow-warm {
+    box-shadow: 0 10px 40px -10px hsl(36 100% 55% / 0.25);
+  }
+
+  .shadow-teal {
+    box-shadow: 0 10px 40px -10px hsl(174 63% 47% / 0.25);
+  }
+}
